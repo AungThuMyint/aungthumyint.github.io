@@ -1,8 +1,6 @@
 # Aung Thu Myint — Portfolio
 
-Personal CV / portfolio website published with GitHub Pages:
-
-**https://aungthumyint.github.io/**
+Personal portfolio website published with GitHub Pages:
 
 ## About
 
@@ -21,15 +19,6 @@ solution design.
 ## Sections
 
 About, Technical Skills, Work Experience, Certificates & Education, Projects, Contact.
-
-## Structure
-
-```
-index.html              single-page site
-assets/favicon.svg      monogram favicon
-assets/css/style.css    design system and responsive layout
-assets/js/main.js       theme, navigation, reveal and interaction logic
-```
 
 ## Contact
 

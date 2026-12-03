@@ -14,7 +14,7 @@ solution design.
 
 - Modern, responsive single-page portfolio (desktop, tablet and mobile)
 - Dark and light themes with saved preference
-- No photos or background images — typography and CSS only
+- Single profile photo for the logo and avatar; no background images
 - Dependency-free CSS and JavaScript (no frameworks, no build step)
 - Accessible navigation, keyboard focus states and reduced-motion support
 

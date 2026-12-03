@@ -6,28 +6,30 @@ Personal CV / portfolio website published with GitHub Pages:
 
 ## About
 
-System Solutions Architect with experience in enterprise IT and cloud infrastructure —
-VxRail hyper-converged infrastructure, Oracle Linux, VMware, SAN switching and storage,
-AWS / Huawei Cloud, Microsoft 365 migrations, and presales solution design.
+System Solutions Architect based in Yangon, Myanmar, working across enterprise
+infrastructure: virtualization, SAN storage, Oracle Linux, cloud and presales
+solution design.
 
-## Site Sections
+## Highlights
 
-- About
-- Technical Skills
-- Work Experience
-- Education
-- Certificates
-- Projects
-- Contact
+- Modern, responsive single-page portfolio (desktop, tablet and mobile)
+- Dark and light themes with saved preference
+- No photos or background images — typography and CSS only
+- Dependency-free CSS and JavaScript (no frameworks, no build step)
+- Accessible navigation, keyboard focus states and reduced-motion support
 
-## Tech Stack
+## Sections
 
-- HTML5 / CSS3
-- Bootstrap 5 (grid & utilities)
-- Bootstrap Icons, Boxicons
-- AOS (scroll animations), Typed.js
+About, Technical Skills, Work Experience, Certificates & Education, Projects, Contact.
 
-The site is a single static page (`index.html`) with assets under `assets/`.
+## Structure
+
+```
+index.html              single-page site
+assets/favicon.svg      monogram favicon
+assets/css/style.css    design system and responsive layout
+assets/js/main.js       theme, navigation, reveal and interaction logic
+```
 
 ## Contact
 

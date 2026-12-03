@@ -1,141 +1,268 @@
 /**
- * Portfolio interactions
- * Based on the iPortfolio template (BootstrapMade)
+ * Aung Thu Myint — Portfolio interactions
+ * No dependencies. Progressive enhancement only.
  */
 (function () {
   "use strict";
 
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+  /* ---------- Current year ---------- */
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Theme ---------- */
+  const themeToggle = $("#theme-toggle");
+  const themeMeta = $('meta[name="theme-color"]');
+  const storedTheme = localStorage.getItem("theme");
+
+  const applyTheme = (theme) => {
+    root.setAttribute("data-theme", theme);
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+      );
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "dark" ? "#0b1220" : "#f5f7fb");
+    }
+  };
+
+  applyTheme(storedTheme === "light" ? "light" : "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+  }
+
+  /* ---------- Mobile navigation ---------- */
+  const navToggle = $("#nav-toggle");
+  const nav = $("#primary-nav");
+  const body = document.body;
+
+  const setNav = (open) => {
+    body.classList.toggle("nav-open", open);
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+  };
+
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", () => {
+      setNav(!body.classList.contains("nav-open"));
+    });
+
+    $$(".nav-link", nav).forEach((link) => {
+      link.addEventListener("click", () => setNav(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && body.classList.contains("nav-open")) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960 && body.classList.contains("nav-open")) {
+        setNav(false);
+      }
+    });
+  }
+
+  /* ---------- Header & scroll-to-top state ---------- */
+  const header = $("#site-header");
+  const scrollTopBtn = $("#scroll-top");
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 8);
+    if (scrollTopBtn) scrollTopBtn.classList.toggle("is-visible", y > 640);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  const revealItems = $$(".reveal");
+
+  $$(".card-grid, .cert-grid, .project-grid").forEach((group) => {
+    $$(".reveal", group).forEach((item, index) => {
+      item.style.setProperty("--delay", `${(index % 3) * 0.07}s`);
+    });
+  });
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
+
+  /* ---------- Active navigation link ---------- */
+  const navLinks = $$(".nav-link");
+  const sections = $$("main section[id]");
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+          });
+        });
+      },
+      { rootMargin: "-42% 0px -52% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  /* ---------- Hero role typing ---------- */
+  const typedEl = $(".typed");
+  if (typedEl) {
+    const roles = (typedEl.dataset.roles || "")
+      .split("|")
+      .map((role) => role.trim())
+      .filter(Boolean);
+
+    if (roles.length) {
+      if (reduceMotion) {
+        typedEl.textContent = roles[0];
+      } else {
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const tick = () => {
+          const role = roles[roleIndex];
+          typedEl.textContent = role.slice(0, charIndex);
+
+          if (!deleting && charIndex < role.length) {
+            charIndex += 1;
+            setTimeout(tick, 55);
+            return;
+          }
+
+          if (!deleting) {
+            deleting = true;
+            setTimeout(tick, 1700);
+            return;
+          }
+
+          if (charIndex > 0) {
+            charIndex -= 1;
+            setTimeout(tick, 28);
+            return;
+          }
+
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(tick, 280);
+        };
+
+        tick();
+      }
+    }
+  }
+
+  /* ---------- Animated counters ---------- */
+  const counters = $$("[data-count]");
+
+  const animateCounter = (el) => {
+    const target = Number(el.dataset.count || 0);
+    const suffix = el.dataset.suffix || "";
+
+    if (reduceMotion) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1100;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if (counters.length) {
+    if (!("IntersectionObserver" in window)) {
+      counters.forEach(animateCounter);
     } else {
-      return document.querySelector(el)
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.6 }
+      );
+
+      counters.forEach((counter) => counterObserver.observe(counter));
     }
   }
 
-  const on = (type, el, listener, all = false) => {
-    const selectEl = select(el, all)
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
-      }
-    }
-  }
+  /* ---------- Collapsible long responsibility lists ---------- */
+  const VISIBLE_ITEMS = 5;
 
-  /**
-   * Navbar links active state on scroll
-   */
-  const navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    const position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      const section = select(navbarlink.hash)
-      if (!section) return
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        navbarlink.classList.add('active')
-      } else {
-        navbarlink.classList.remove('active')
-      }
-    })
-  }
-  window.addEventListener('load', navbarlinksActive)
-  document.addEventListener('scroll', navbarlinksActive)
+  $$(".bullets").forEach((list) => {
+    const items = Array.from(list.children).filter((el) => el.tagName === "LI");
+    if (items.length <= VISIBLE_ITEMS) return;
 
-  /**
-   * Scroll to an element, accounting for the fixed header
-   */
-  const scrollto = (el) => {
-    const element = select(el)
-    if (!element) return
-    window.scrollTo({
-      top: element.offsetTop,
-      behavior: 'smooth'
-    })
-  }
+    list.classList.add("is-collapsed");
 
-  /**
-   * Back to top button
-   */
-  const backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
-    }
-    window.addEventListener('load', toggleBacktotop)
-    document.addEventListener('scroll', toggleBacktotop)
-  }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "bullets-toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML =
+      `<span class="bullets-label">Show ${items.length - VISIBLE_ITEMS} more</span>` +
+      '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
 
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function () {
-    select('body').classList.toggle('mobile-nav-active')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      list.classList.toggle("is-collapsed", expanded);
+      $(".bullets-label", button).textContent = expanded
+        ? `Show ${items.length - VISIBLE_ITEMS} more`
+        : "Show less";
+    });
 
-  /**
-   * Scroll with offset on links with the .scrollto class
-   */
-  on('click', '.scrollto', function (e) {
-    if (select(this.hash)) {
-      e.preventDefault()
-
-      const body = select('body')
-      if (body.classList.contains('mobile-nav-active')) {
-        body.classList.remove('mobile-nav-active')
-        const navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Scroll on page load when the URL contains a hash
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash && select(window.location.hash)) {
-      scrollto(window.location.hash)
-    }
-  })
-
-  /**
-   * Hero typing effect
-   */
-  const typed = select('.typed')
-  if (typed && typeof Typed !== 'undefined') {
-    const typedItems = typed.getAttribute('data-typed-items').split(',')
-    new Typed('.typed', {
-      strings: typedItems,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    })
-  }
-
-  /**
-   * Animation on scroll
-   */
-  window.addEventListener('load', () => {
-    if (typeof AOS !== 'undefined') {
-      AOS.init({
-        duration: 1000,
-        easing: 'ease-in-out',
-        once: true,
-        mirror: false
-      })
-    }
-  })
-
-})()
+    list.insertAdjacentElement("afterend", button);
+  });
+})();

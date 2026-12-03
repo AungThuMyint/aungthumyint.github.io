@@ -1072,3 +1072,199 @@ section {
     padding-right: 20px 15px;
   }
 }
+
+/*--------------------------------------------------------------
+# Custom additions (CV content)
+--------------------------------------------------------------*/
+#header .profile .profile-role {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: #a8a9b4;
+  text-align: center;
+  margin: 6px 0 0;
+  text-transform: uppercase;
+}
+
+#header .profile .social-links a.credly:hover,
+#header .profile .social-links a.blog:hover {
+  background: #149ddd;
+}
+
+.skills .skill-block {
+  margin-bottom: 28px;
+}
+
+.skills .skill-block h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #050d18;
+  margin-bottom: 14px;
+}
+
+.skills .skill-block h4 i {
+  color: #149ddd;
+  margin-right: 8px;
+}
+
+.skill-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags li {
+  background: #eef7fc;
+  border: 1px solid #d5ebf7;
+  color: #173b6c;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.personal-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.personal-info li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6eaf0;
+  font-size: 14px;
+}
+
+.personal-info li strong {
+  color: #050d18;
+}
+
+.personal-info li span {
+  color: #173b6c;
+  text-align: right;
+}
+
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cert-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6eaf0;
+  font-size: 14px;
+  color: #173b6c;
+  line-height: 1.5;
+}
+
+.cert-list li i {
+  color: #149ddd;
+  font-size: 20px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.cert-list li span {
+  display: block;
+  color: #6c757d;
+  font-size: 12px;
+}
+
+.cert-list li:last-child {
+  border-bottom: 0;
+}
+
+.project-card {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  border-radius: 8px;
+  padding: 26px 22px;
+  margin-bottom: 24px;
+  color: inherit;
+  transition: all 0.3s ease-in-out;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: #149ddd;
+  box-shadow: 0 10px 30px rgba(20, 157, 221, 0.15);
+  color: inherit;
+}
+
+.project-card i.bx {
+  font-size: 34px;
+  color: #149ddd;
+}
+
+.project-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #050d18;
+  margin: 12px 0 8px;
+}
+
+.project-card p {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 16px;
+}
+
+.project-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #149ddd;
+}
+
+.education .resume-item,
+.soft-skills .resume-item {
+  border-left: 2px solid #149ddd;
+}
+
+.education .resume-item::before {
+  background: #fff;
+  border: 2px solid #149ddd;
+}
+
+.soft-skills .resume-title,
+.education .resume-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #050d18;
+  margin: 0 0 18px;
+}
+
+.contact .row > div {
+  margin-bottom: 24px;
+}
+
+.contact .info {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.contact .info p {
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.contact .info p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575px) {
+  .skill-tags li {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+}

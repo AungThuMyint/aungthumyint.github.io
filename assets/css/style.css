@@ -1328,7 +1328,7 @@ a.contact-item:hover {
   margin-top: 20px;
   border-top: 1px solid var(--border);
   background: rgba(0, 0, 0, 0.12);
-  padding-top: 40px;
+  padding: 40px 0 20px;
 }
 
 html[data-theme="light"] .site-footer {
@@ -1373,38 +1373,6 @@ html[data-theme="light"] .site-footer {
 .footer-social .icon {
   width: 17px;
   height: 17px;
-}
-
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
-  padding-top: 20px;
-  padding-bottom: 24px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 12.5px;
-  transition: color 0.2s ease;
-}
-
-.to-top:hover {
-  color: var(--accent);
-}
-
-.to-top .icon {
-  width: 15px;
-  height: 15px;
 }
 
 /* ---------- Scroll to top ---------- */

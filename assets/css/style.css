@@ -259,7 +259,7 @@ html[data-theme="light"] .grid-overlay {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 50%;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   box-shadow: 0 8px 22px -10px rgba(34, 211, 238, 0.7);
@@ -884,7 +884,7 @@ html[data-theme="light"] .section-alt {
   height: 52px;
   flex: none;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 50%;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
 }

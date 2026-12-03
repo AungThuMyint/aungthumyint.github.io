@@ -316,34 +316,6 @@ html[data-theme="light"] .grid-overlay {
   background: var(--grad);
 }
 
-.nav-social {
-  display: flex;
-  gap: 2px;
-  margin-left: 8px;
-  padding-left: 10px;
-  border-left: 1px solid var(--border);
-}
-
-.nav-social a {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  color: var(--muted);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.nav-social a:hover {
-  color: var(--accent);
-  background: var(--surface-2);
-}
-
-.nav-social .icon {
-  width: 18px;
-  height: 18px;
-}
-
 .nav-tools {
   display: flex;
   align-items: center;
@@ -1542,18 +1514,6 @@ html[data-theme="light"] .site-footer {
 
   .nav-link.is-active::after {
     display: none;
-  }
-
-  .nav-social {
-    margin: 10px 0 0;
-    padding: 14px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-
-  .nav-social a {
-    width: 42px;
-    height: 42px;
   }
 
   .nav-toggle {
